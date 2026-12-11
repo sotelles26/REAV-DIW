@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <title>Amigo Secreto DIW 2026</title>
+
+  <!-- Bootstrap 5 (cópia local; também pode ser usado o CDN do jsDelivr) -->
+  <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+  <!-- Tema de Natal (depois do Bootstrap, para poder sobrescrever) -->
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+  <!-- Navbar do Bootstrap (vira menu "hambúrguer" em telas pequenas) -->
+  <nav class="API online">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/presente.svg" alt="Presente">
+        <span>Amigo Secreto 2026</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-1 align-items-md-center">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="participantes.html">Participantes</a></li>
+          <li class="nav-item"><a class="nav-link" href="sorteio.html">Sorteio</a></li>
+        </ul>
+        <span id="status-api" class="status-api status-offline ms-md-3 mt-2 mt-md-0" title="Situação do JSON Server (http://localhost:3000/status)"><span class="status-bolinha"></span> Verificando API...</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <section class="row align-items-center g-5">
+      <div class="col-md-5">
+        <figure class="papai-noel">
+          <img src="img/papai-noel.jpg" alt="Papai Noel João Paulo Aramuni de gorro" class="img-fluid rounded-circle">
+          <figcaption>Papai Noel João Paulo</figcaption>
+        </figure>
+      </div>
+
+      <div class="col-md-7">
+        <div class="card balao bg-neve shadow-lg">
+          <div class="card-body p-4 p-lg-5">
+            <h1 class="card-title">Ho ho ho! Chegou o amigo secreto da turma!</h1>
+            <p class="card-text fs-5">
+              Cadastre quem vai participar, faça o sorteio e descubra quem você tirou.
+              Ninguém tira a si mesmo, e o segredo fica guardado no JSON Server.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a href="participantes.html" class="btn btn-danger btn-lg">Ver participantes</a>
+              <a href="sorteio.html" class="btn btn-outline-dark btn-lg">Ir para o sorteio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 pt-3">
+      <h2 class="text-dourado display-6 mb-3">Como funciona</h2>
+      <ol class="row row-cols-1 row-cols-md-3 g-3 list-unstyled">
+        <li class="col">
+          <div class="passo h-100 p-3">
+            <span class="passo-numero">1</span><strong class="fs-5">Cadastre</strong>
+            <p class="mt-2 mb-0 opacity-75">Inclua o nome de cada participante e uma sugestão de presente.</p>
+          </div>
+        </li>
+        <li class="col">
+          <div class="passo h-100 p-3">
+            <span class="passo-numero">2</span><strong class="fs-5">Sorteie</strong>
+            <p class="mt-2 mb-0 opacity-75">Com pelo menos 3 pessoas, o sorteio é gravado no db.json.</p>
+          </div>
+        </li>
+        <li class="col">
+          <div class="passo h-100 p-3">
+            <span class="passo-numero">3</span><strong class="fs-5">Revele</strong>
+            <p class="mt-2 mb-0 opacity-75">Cada um escolhe o próprio nome e descobre quem tirou. Shhh!</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">DIW 2026, PUC Minas</footer>
+
+  <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/participantes.js"></script>
+</body>
+</html>

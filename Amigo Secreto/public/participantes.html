@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <title>Amigo Secreto DIW 2026</title>
+
+  <!-- Bootstrap 5 (cópia local; também pode ser usado o CDN do jsDelivr) -->
+  <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+  <!-- Tema de Natal (depois do Bootstrap, para poder sobrescrever) -->
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+  <!-- Navbar do Bootstrap (vira menu "hambúrguer" em telas pequenas) -->
+  <nav class="API online">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/presente.svg" alt="Presente">
+        <span>Amigo Secreto 2026</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-1 align-items-md-center">
+          <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link active" href="participantes.html">Participantes</a></li>
+          <li class="nav-item"><a class="nav-link" href="sorteio.html">Sorteio</a></li>
+        </ul>
+        <span id="status-api" class="status-api status-offline ms-md-3 mt-2 mt-md-0" title="Situação do JSON Server (http://localhost:3000/status)"><span class="status-bolinha"></span> Verificando API...</span>
+      </div>
+    </div>
+  </nav>
+    
+  <form id="form-participante" class="card bg-neve border-0 shadow" novalidate>
+        <div class="card-body row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="nome" class="form-label fw-bold">Nome</label>
+                <input id="nome" type="text" class="form-control" placeholder="Ex.: Fernanda">
+            </div>
+            <div class="col-md-6">
+                <label for="presente" class="form-label fw-bold">Sugestão de presente</label>
+                <input id="presente" type="text" class="form-control" placeholder="Ex.: Gorro de Natal">
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-danger">Adicionar</button>
+            </div>
+        </div>
+    </form>
+
+  <footer class="rodape">DIW 2026, PUC Minas</footer>
+
+  <script src="lib/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/participantes.js"></script>
+</body>
+</html>

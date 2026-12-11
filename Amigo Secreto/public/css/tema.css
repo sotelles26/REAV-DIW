@@ -1,0 +1,229 @@
+/* =========================================================
+   tema.css  ->  ARQUIVO FORNECIDO NA PROVA (não precisa alterar)
+   Tema de Natal por cima do Bootstrap 5: fontes, cores, fundo
+   com neve, navbar, selo da API, Home e rodapé.
+   Carregue DEPOIS do bootstrap.min.css. Os estilos das páginas
+   Participantes e Sorteio ficam no css/style.css.
+   ========================================================= */
+
+/* Fontes locais (pasta fonts), funcionam mesmo sem internet */
+@font-face { font-family: 'Mountains of Christmas'; src: url('../fonts/mountains-of-christmas-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Mountains of Christmas'; src: url('../fonts/mountains-of-christmas-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('../fonts/nunito-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('../fonts/nunito-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('../fonts/nunito-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
+:root {
+  --pinheiro-escuro: #0b2e22;
+  --pinheiro: #13442f;
+  --pinheiro-claro: #2f7a52;
+  --vermelho: #c62f2f;
+  --vinho: #7a1620;
+  --dourado: #f2c14e;
+  --neve: #fff8ee;
+  --tinta: #2a1a14;
+
+  --fonte-titulo: 'Mountains of Christmas', Georgia, serif;
+  --fonte-texto: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+
+  /* Variáveis do próprio Bootstrap, trocadas para o tema */
+  --bs-body-font-family: var(--fonte-texto);
+  --bs-danger: #c62f2f;
+  --bs-danger-rgb: 198, 47, 47;
+  --bs-link-color: var(--dourado);
+  --bs-link-hover-color: #ffd877;
+}
+
+html {
+  background-color: var(--pinheiro-escuro);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--neve);
+  background-color: var(--pinheiro);
+  /* flocos de neve: duas camadas de bolinhas brancas + degradê verde */
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1.5px),
+    linear-gradient(180deg, var(--pinheiro) 0%, var(--pinheiro-escuro) 100%);
+  background-size: 90px 90px, 40px 40px, 100% 100%;
+  background-position: 0 0, 20px 25px, 0 0;
+}
+
+h1, h2, h3, .fonte-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.text-dourado { color: var(--dourado); }
+.bg-neve { background-color: var(--neve); color: var(--tinta); }
+
+/* ---------- Botões (cores do tema nas variáveis do Bootstrap) ---------- */
+.btn {
+  font-weight: 800;
+  border-radius: 999px;
+  padding-inline: 1.3rem;
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--vermelho);
+  --bs-btn-border-color: var(--vermelho);
+  --bs-btn-hover-bg: #a92626;
+  --bs-btn-hover-border-color: #a92626;
+  --bs-btn-active-bg: var(--vinho);
+  --bs-btn-disabled-bg: var(--vermelho);
+  --bs-btn-disabled-border-color: var(--vermelho);
+  box-shadow: 0 4px 0 var(--vinho);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--tinta);
+  --bs-btn-border-color: var(--tinta);
+  border-width: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-natal {
+  background: var(--vinho);
+  border-bottom: 4px solid var(--dourado);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-natal .navbar-brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.navbar-natal .navbar-brand span {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--dourado);
+}
+
+.navbar-natal .nav-link {
+  font-weight: 800;
+  border-radius: 999px;
+  padding-inline: 0.95rem !important;
+  color: var(--neve);
+}
+
+.navbar-natal .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--neve);
+}
+
+/* Link da página atual: classe "active" do Bootstrap */
+.navbar-natal .nav-link.active {
+  background: var(--dourado);
+  color: var(--tinta) !important;
+}
+
+/* ---------- Selo de status da API (atualizado pelo js/status.js) ---------- */
+.status-api {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--neve);
+}
+
+.status-bolinha {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f87171;
+}
+
+.status-online .status-bolinha {
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+/* ---------- Home ---------- */
+.papai-noel {
+  position: relative;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.papai-noel img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 10px solid var(--neve);
+  box-shadow: 0 0 0 6px var(--vermelho), 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.papai-noel figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%) rotate(-3deg);
+  white-space: nowrap;
+  padding: 0.35rem 1rem;
+  border-radius: 6px;
+  background: var(--dourado);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.balao {
+  position: relative;
+  border: 0;
+  border-radius: 18px;
+}
+
+/* "rabinho" do balão de fala apontando para o Papai Noel */
+@media (min-width: 768px) {
+  .balao::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 14px solid transparent;
+    border-right: 22px solid var(--neve);
+    border-left: 0;
+  }
+}
+
+.balao h1 {
+  font-size: 2.7rem;
+  color: var(--vermelho);
+}
+
+.passo {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px dashed rgba(242, 193, 78, 0.6);
+  border-radius: 14px;
+  color: var(--neve);
+}
+
+.passo-numero {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--vermelho);
+  font-weight: 800;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}

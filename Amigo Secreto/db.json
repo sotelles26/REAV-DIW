@@ -1,0 +1,22 @@
+{
+  "status": {
+    "api": "online",
+    "aplicacao": "Amigo Secreto DIW 2026"
+  },
+  "participantes": [
+    {"id": 1, "nome": "João Paulo", "sugestao": "Gorro de Papai Noel"},
+    {"id": 2, "nome": "Ana Clara", "sugestao": "Livro de Bootstrap"},
+    {"id": 3, "nome": "Bruno", "sugestao": "Caneca do JavaScript"},
+    {"id": 4, "nome": "Carla", "sugestao": "Fone de ouvido bluetooth"},
+    {"id": 5, "nome": "Diego", "sugestao": "Moletom da PUC Minas"},
+    {"id": 6, "nome": "Elisa", "sugestao": "Caixa de chocolates"}
+  ],
+  "sorteio": [
+    {"id": 1, "participanteId": 1, "amigoId": 4, "dataHora": "2026-12-01T19:30:00.000Z"},
+    {"id": 2, "participanteId": 2, "amigoId": 6, "dataHora": "2026-12-01T19:30:00.000Z"},
+    {"id": 3, "participanteId": 3, "amigoId": 1, "dataHora": "2026-12-01T19:30:00.000Z"},
+    {"id": 4, "participanteId": 4, "amigoId": 5, "dataHora": "2026-12-01T19:30:00.000Z"},
+    {"id": 5, "participanteId": 5, "amigoId": 3, "dataHora": "2026-12-01T19:30:00.000Z"},
+    {"id": 6, "participanteId": 6, "amigoId": 2, "dataHora": "2026-12-01T19:30:00.000Z"}
+  ]
+}
